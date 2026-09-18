@@ -101,6 +101,8 @@ def build_surface_jobs(exp, force):
         backend, _, edges = load_backend(cfg["backend"])
         cap = backend.num_qubits
         for d_dir in sorted(p for p in root.iterdir() if p.is_dir() and p.name.startswith("d")):
+            if cfg.get("distances") and int(d_dir.name[1:]) not in cfg["distances"]:
+                continue
             for bench_dir in sorted(p for p in d_dir.iterdir() if p.is_dir()):
                 rounds = int(bench_dir.name.split("_")[-1][1:])
                 if cfg["rounds"] and rounds not in cfg["rounds"]:

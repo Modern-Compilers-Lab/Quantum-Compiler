@@ -86,9 +86,13 @@ EXPERIMENTS = {
         "surface-code", "surface", None,
         configs=[
             dict(backend="ibm_brisbane", tag="surface_code_stim",
-                 benchmarks="benchmarks_stim", rounds=None, loop_iterations=10),
+                 benchmarks="benchmarks_stim", rounds=None,
+                 distances=[3, 5, 7], loop_iterations=10),
+            # MECH has 480 qubits, so d=9 (161 qubits) also fits; the paper
+            # reports d in {3,5,7}, so restrict it explicitly.
             dict(backend="mech_heavy_hex", tag="surface_code_mech",
-                 benchmarks="benchmarks", rounds=[3], loop_iterations=3),
+                 benchmarks="benchmarks", rounds=[3],
+                 distances=[3, 5, 7], loop_iterations=3),
         ],
         seeds=SEEDS_3,
     ),
